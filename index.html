@@ -74,8 +74,7 @@ const weights={legislacao:1.5,defensiva:1.4,placas:1.0,mecanica:0.75,ambiente:0.
 const pools={legislacao:[],defensiva:[],placas:[],mecanica:[],ambiente:[],socorros:[]};
 bank.forEach(q=>{
 const t=topicOf(q);
-const refersToUnpicturedPlate=/esta placa|desta placa|esta sinalizacao|sinalizacao apresentada|placa apresentada|placa acima|placa como esta|placa de curva perigosa|placa amarela com|placa amarela indicando|placa indicando|pictograma em forma|placa.*depressao|placas? (?:de )?curva|qual placa mais adequada|diferenca entre.*placas|curvas indicadas por uma placa|indicada pela placa|o que esta placa|qual mensagem deve-se entender desta placa|qual mensagem deve-se entender por esta placa/i.test(q[1]);
-if(t==="placas"&&refersToUnpicturedPlate&&!signPositions[q[0]])return;
+if(t==="placas"&&!signPositions[q[0]])return;
 pools[t].push(q);
 });
 const chosen=[];
